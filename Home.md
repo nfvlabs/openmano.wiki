@@ -36,7 +36,7 @@ Manual installation can be done following these [instructions](https://github.co
 - [openmano usage manual](https://github.com/nfvlabs/openmano/wiki/openmano-usage "openmano usage manual")
 - [openvim usage manual](https://github.com/nfvlabs/openmano/wiki/openvim-usage  "openvim usage manual")
 - [openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.6.pdf "openvim API")
-- openmano API (coming soon)
+- [openmano API](https://github.com/nfvlabs/openmano/wiki/openmano-usage "openmano API")
 
 #License
 Check the [License](https://github.com/nfvlabs/openmano/blob/master/LICENSE "license") file.
