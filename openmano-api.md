@@ -1,8 +1,19 @@
 # OPENMANO API #
 
 ----------
+#Table of Contents#
+* [Introduction](#introduction)
+* [Details](#details)
+* [Openmano Server Primitives](#openmano-server-primitives)
+ * [Tenants](#tenants)
+ * [Datacenters](#Datacenters)
+ * [VNFs](#VNFs)
+ * [Scenarios](#Scenarios)
+ * [Instances](#Instances)
+ * [Miscellaneous](#Miscellaneous)
 
-# Introduction #
+
+#<a name="introduction"></a> Introduction #
 
 This document describes the northbound interface of openmano Orquestator.
 
@@ -15,7 +26,7 @@ following entities:
 - Scenarios: topologies of VNFs and their interconnections.
 - Instances: Each one of the Scenarios deployed in a datacenter.
 
-# Details #
+# <a name="details"></a>Details #
 
 ## HTTP protocol details ##
 - The HTTP HEADER "X-Auth-Token" is ignored in this version, though it will be available in future. Current version does not support security and authentication
@@ -44,9 +55,9 @@ following entities:
 
 
 
-#Openmano Server primitives#
+#<a name="openmano-server-primitives"></a>Openmano Server primitives#
 
-##Tenants##
+##<a name="tenants"></a>Tenants##
 ###Get /openmano/tenants###
 Gets a list of all tenants
 
@@ -160,7 +171,7 @@ Delete a tenant identified by tenant_id (tenant´s name or uuid)
 	}
 
 
-##Datacenters##
+##<a name="Datacenters"></a>Datacenters##
 ###Get /openmano/{tenant_id}/datacenters###
 Get a list of datacenters attached to the tenant identified by tenant_id (tenant´s name or uuid). The parameter 'tenant_id' can be replaced by 'all' to get a list of all datacenters of all tenants.
 
@@ -345,7 +356,7 @@ Detach a datacenter and this tenant
 
 If no error, same as GET /openmano/{tenant\_id}/datacenters/{datacenter_id}
 
-##VNFs##
+##<a name="VNFs"></a>VNFs##
 
 ###Get /openmano/{tenant\_id}/vnfs###
 Get a list of vnfs 
@@ -535,7 +546,7 @@ Params:
 
 Response params:
 
-##Scenarios##
+##<a name="Scenarios"></a>Scenarios##
 ###Post /openmano/{tenant_id}/scenarios ###
 
 **(TBC)**
@@ -737,7 +748,7 @@ Edit an existing scenario. Only can be edited the scenario name, scenario descri
 
 **Response** Content-type: application/json
 
-##Instances##
+##<a name="Instances"></a>Instances##
 ###Get /openmano/{tenant_id}/instances###
 Get instance list
 
@@ -874,7 +885,7 @@ To reboot an instance:
 	}
 
 
-# Miscellaneous #
+#<a name="Miscellaneous"></a> Miscellaneous #
 
 
 ##Physicalview##

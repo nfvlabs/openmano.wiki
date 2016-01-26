@@ -338,6 +338,6 @@ openmano-gui is accesible with url **http://server/openmano**. It contain three 
 - [[openvim usage manual|openvim usage]]
 - [[openflow usage manual|openflow usage]]
 - [[using openstack as a VIM|using openstack as a VIM]]
-- (openmano API comming soon)
+- [[openmano API|openmano-api]]
 - [openvim API](https://github.com/nfvlabs/openmano/raw/master/docs/openvim-api-0.6.pdf "openvim API")
 - [[Wiki home|home]]

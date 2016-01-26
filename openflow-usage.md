@@ -1,13 +1,16 @@
 #Table of Contents#
 * [openflow client](#openflow-client)
+ * [Getting help](#Getting-help)
+ * [Configuration](#Configuration)
+ * [Commands](#Commands)
 * [openflow connectors (for developers)](#openflow-connectors)
 
 #<a name="openflow-client"></a>openflow client#
 
-There are a tool for testing the openflow controller called "**openflow**" under "./openvim" folder.
-This tool uses the same connectors as openvim, so that it is usefull to both testing these connectors (floodlight.py, ODL.py) and testing the openflow controller compatibility
+The "**openflow**" tool is under "./openvim" folder. Its target  is for testing the openflow controller.
+This tool uses the same "software connectors" as openvim, so that it is usefull to both testing these connectors (floodlight.py, ODL.py) and testing the openflow controller compatibility
 
-##Getting help##
+##<a name="Getting-help"></a>Getting help##
 
     $ ./openflow -h
     usage: openflow [-h] [--version]
@@ -16,55 +19,62 @@ This tool uses the same connectors as openvim, so that it is usefull to both tes
 You can get additional help for each command by running:
 
     $ ./openflow <command> --help
-##General commands##
 
-    $ ./openflow -h|--help            # show help message and exit
+And the version with:
+
     $ ./openflow --version            # show program's version number and exit
-    $ ./openflow config               # prints configuration values
-##Setting environment variables##
 
-These are the shell variables this tool uses
+##<a name="Configuration"></a>Configuration##
 
-    $ ./openflow config openflow.cfg  # extract and prints configuration variables
-        export OPENVIM_HOST=localhost          #used for "reinstall" command
-        export OPENVIM_ADMIN_PORT=8085
-        export OF_CONTROLLER_TYPE=floodlight   #'floodlight' or 'opendaylight'
-        export OF_CONTROLLER_USER=admin        #if needed
-        export OF_CONTROLLER_PASSWORD=admin
-        export OF_CONTROLLER_IP=localhost
-        export OF_CONTROLLER_PORT=8080
-        export OF_CONTROLLER_DPID=00:01:02:03:e4:05:e6:07
+You must provide the openflow controller name/IP address, port, credential, etc. through shell variables.
+
+    $ ./openflow config  # prints configuration variables
+
+These are the shell variables this tool uses with some examples:
+
+    export OPENVIM_HOST=localhost          #used for the "reinstall" command
+    export OPENVIM_ADMIN_PORT=8085
+    export OF_CONTROLLER_TYPE=floodlight   #'floodlight' or 'opendaylight'
+    export OF_CONTROLLER_USER=admin        #if needed
+    export OF_CONTROLLER_PASSWORD=admin
+    export OF_CONTROLLER_IP=localhost
+    export OF_CONTROLLER_PORT=8080
+    export OF_CONTROLLER_DPID=00:01:02:03:e4:05:e6:07
 
 
-##Basic actions##
+##<a name="Commands"></a>Commands##
 
 openflow acts directly over the openflow controller, except for the "reinstall" command that acts over the openvim to reinstall the openvim rules.
-The commands are:
+The commands are (*and this is the recomended order to test openflow controller/switch*):
 
 - **switches**: list the DPID available at this openflow controller
-- **port-list**: list the ports (both physical switch naming and openflow naming) available for the concrete switch (OF_CONTROLLER_DPID)
+- **port-list**: list the ports (both physical switch naming and openflow naming) available for the concrete switch (OF CONTROLLER DPID)
 - **list**: list the openflow rules. Can be stored in a file for using later with "install"
 - **clear**: clear all the openflow rules
-- **delete** FLOW: delete a concrete openflow rule, the name must be provided
 - **add** ...: add a new rule
 
-    Appart from the optional [**--priority** PRIORITY] [**--matchmac** MATCHMAC] [**--matchvlan** MATCHVLAN] options; you need to supply the [**--inport** port], and the actions. The actions can be inserted with [**--actions** ] followed by a comma separated list of ACTION=VALUE pairs, where:
+    Appart from the optional [**--priority** PRIORITY] [**--matchmac** MATCHMAC] [**--matchvlan** MATCHVLAN] options; you need to supply the [**--inport** port], and the actions. The actions can be inserted with one of this way:
 
-        ACTION=VALUE can be
-        vlan=null    for stripping the vlan
-        vlan=<tag>   for adding the vlan tag
-        out=<port>   to send this packet to this port
+ - [**--actions** ] followed by a comma separated list of ACTION=VALUE pairs, where:
 
-    Alternativelly you can provide the actions with the [**--stripvlan**] [**--setvlan** ACT] [**--out** ACT] options, that can be inserted several times and they are applied by the appearance order.
+            ACTION=VALUE can be
+            vlan=null    for stripping the vlan
+            vlan=<tag>   for adding the vlan tag
+            out=<port>   to send this packet to this port
 
+  - Alternativelly you can provide the actions with the [**--stripvlan**] [**--setvlan** TAG] [**--out** PORT] options, that can be inserted several times and they are applied by the appearance order.
+
+- **delete** FLOW: delete a concrete openflow rule, the name must be provided
 - **install** FILE : insert the rules stores in a file created by the "list" command
-- **reinstall**: call openvim to reinstall the rules (same as openvim openflow-net-reinstall)
+- **reinstall**: call openvim to reinstall the rules (same as the openvim "openflow-net-reinstall" command)
 
-#<a name="openflow-connectors"></a>openflow connectors for developers#
+#<a name="openflow-connectors"></a>openflow connectors (for developers)#
 
 Currently there are two connectors, for floodlight (floodlight.py) and for opendaylight (ODL.py).
 
-In this version the controller run in proactive mode, where the rules are inserted beforehand for the interconnected ports. The openvim module in charge of this is **openflow_thread.py**. It uses the well-known mac address, physical port and vlan tag of each one of the "openvim ports" that must be connected. 
+In this version the controller run in proactive mode, where the rules are inserted beforehand for the interconnected ports. The openvim module in charge of this task is **openflow_thread.py**. It uses the well-known mac address, physical port and vlan tag of each one of the "openvim ports" that must be connected among them.
+
+This module computes all the openflow rules that are inserted using the connectors. Each time a port (VM interface) is attached/detached to a network, this module computes the needed rules. It adds the new needed ones and deletes the existing not needed, in this order so that service is not interrupted.
 
 The connectors are quite simple and implement a OF_conn class with the following methods:
 
