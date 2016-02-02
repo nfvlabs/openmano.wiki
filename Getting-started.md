@@ -32,19 +32,20 @@ A complete guide for setting an NFV Infrastructure can be found [[here|NFV datac
 
 #<a name="installation"></a>Installation#
 
-For simplicity, both openmano and openvim will be installed in the same server, although they could be installed in different ones. Both programs require an RDBMS such as MySQL or MariaDB. We assume that the database will be hosted also on the same host. Besides, openvim relies on an Openflow controller 
+For simplicity, both openmano and openvim will be installed in the same server, although they could be installed in different ones. Both programs require an RDBMS such as MySQL or MariaDB. We assume that the database will be hosted also on the same host. Besides, openvim relies on an Openflow controller.
 
 ##<a name="automatic-installation"></a>Automatic installation##
 
 You can download and run an Ubuntu Server LAMP and run the installation script providing the database user and password. For example:
 
-- Download a VDI Ubuntu Server 14.10 LAMP from [[here|https://virtualboximages.com/Ubuntu+14.10+amd64+LAMP+Server+VirtualBox+VDI+Virtual+Computer]]. Run the VM and from inside execute the command:
+- Download a [Ubuntu Server 14.04 LTS](http://virtualboxes.org/images/ubuntu-server/) (ubuntu/reverse). Run the VM and from inside execute the command:
 
         wget https://github.com/nfvlabs/openmano/raw/master/scripts/install-openmano.sh
         chmod +x install-openmano.sh 
-        sudo ./install-openmano.sh    #mysql-user mysql-passwd
-        #NOTE: you can pass as parameters the mysql user and password (**root adminuser** for this VM image)
-- Other tested distributions are [[Ubuntu Server 14.04 LTS|http://virtualboxes.org/images/ubuntu-server/]] (ubuntu/reverse), [[Ubuntu Desktop 64bits 14.04.2 LTS|http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download]] (osboxes/osboxes.org), [[CentOS 7|http://sourceforge.net/projects/osboxes/files/vms/vbox/CentOS/CentOS_7-x86_64.7z/download]] (osboxes/osboxes.org)
+        sudo ./install-openmano.sh #<database-root-user> <database-password>
+        #NOTE: you can provide the root user and password of the database.
+        #In case the image does not have a mysql/mariadb it will install
+- Other tested distributions are [Ubuntu Desktop 64bits 14.04.2 LTS](http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download) (osboxes/osboxes.org), [CentOS 7](http://sourceforge.net/projects/osboxes/files/vms/vbox/CentOS/CentOS_7-x86_64.7z/download) (osboxes/osboxes.org)
 
 ##<a name="manual-installation"></a>Manual installation##
 
