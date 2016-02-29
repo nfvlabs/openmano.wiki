@@ -49,7 +49,7 @@ Tested on RH OSP 6 (Red Hat Openstack Platform 6, based on Juno release) and  RH
         #dns-nameserver is needed to populated at resolv.conf
         neutron subnet-create default 192.168.10.0/24 --gateway=192.168.10.1 --enable-dhcp  --dns-nameserver=<your-DNS-servier-IP> --name=default_subnet
         neutron router-create default2public
-        #'pulic' is the name of your existent network, user the proper name 
+        #'public' is the name of your existent network, use the proper name 
         neutron router-gateway-set default2public public
         neutron router-interface-add default2public default_subnet
 
