@@ -35,7 +35,7 @@ Tested on RH OSP 6 (Red Hat Openstack Platform 6, based on Juno release) and  RH
 	    [ml2_type_vlan] 
         network_vlan_ranges = physnet_sriov:3000:3100
 
-- Configure the copute nodes for using SR-IOV
+- Configure the compute nodes for using SR-IOV
 
     On each compute node you have to associate the VFs available to each physical network. That is performed by configuring pci_passthrough_whitelist in /etc/nova/nova.conf. So, for example:
 
