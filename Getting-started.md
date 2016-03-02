@@ -42,9 +42,9 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
         wget https://github.com/nfvlabs/openmano/raw/master/scripts/install-openmano.sh
         chmod +x install-openmano.sh 
-        sudo ./install-openmano.sh #<database-root-user> <database-password>
-        #NOTE: you can provide the root user and password of the database.
-        #In case the image does not have a mysql/mariadb it will install
+        sudo ./install-openmano.sh [<database-root-user> [<database-password>]]
+        #NOTE: you can provide optionally the root user and password of the database.
+        #In case the image does not have a mysql/mariadb, it will be installed.
 - Other tested distributions are [Ubuntu Desktop 64bits 14.04.2 LTS](http://sourceforge.net/projects/osboxes/files/vms/vbox/Ubuntu/14.04/14.04.2/Ubuntu_14.04.2-64bit.7z/download) (osboxes/osboxes.org), [CentOS 7](http://sourceforge.net/projects/osboxes/files/vms/vbox/CentOS/CentOS_7-x86_64.7z/download) (osboxes/osboxes.org)
 
 ##<a name="manual-installation"></a>Manual installation##
