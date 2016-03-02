@@ -125,10 +125,11 @@ Note to use openstack as a VIM see [[this|using openstack as a VIM]]
 - Go to scripts folder and edit the file **./scripts/flow.properties** setting the appropriate port values
 - Start FloodLight
 
-        ./scripts/service-openmano.sh floodlight start
+        service-openmano floodlight start
         #it creates a screen with name "flow" and start on it the openflow controller
-        screen -x flow                             # goes into the screen, to see floodlight logs
+        screen -x flow                             # goes into floodlight screen
         [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
+        less openmano/logs/openflow.0
 
 ##openvim configuration##
 
@@ -136,21 +137,22 @@ Note to use openstack as a VIM see [[this|using openstack as a VIM]]
 Note: by default it runs in 'mode: **test**' where no real hosts neither openflow controller are needed. You can change to 'mode: **normal**', or 'mode: *host only*' (no openflow controller is needed)
 - Start openvim server
 
-        ./scripts/service-openmano.sh openvim start
+        service-openmano openvim start
         #it creates a screen with name "vim" and starts inside the "./openvim/openvimd.py" program
-        screen -x vim                              # goes into the screen, to see openvim logs
+        screen -x vim                              # goes into openvim screen
         [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
+        less openmano/logs/openvim.0
 
 ##openmano configuration##
 
 - Go to openmano folder and edit [openmanod.cfg] (https://github.com/nfvlabs/openmano/raw/master/openmano/openmanod.cfg).
 - Start openmano server
 
-        ./scripts/service-openmano.sh openmano start
+        service-openmano openmano start
         #it creates a screen with name "mano" and starts inside the "./openmano/openmanod.py" program
-        screen -x mano                             # goes into the screen, to see openmano logs
+        screen -x mano                             # goes into openmano screen
         [Ctrl+a , d]                               # goes out of the screen (detaches the screen)
-
+        less openmano/logs/openmano.0
 
 #<a name="how-to-use-it"></a>How to use it#
 You can test your instalation with "**source ./scripts/initopenmano.sh**"
