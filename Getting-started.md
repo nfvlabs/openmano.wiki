@@ -118,7 +118,7 @@ You can download and run an Ubuntu Server LAMP and run the installation script p
 
 #<a name="configuration"></a>Configuration and Running#
 
-Note to use openstack as a VIM see [[this|using openstack as a VIM]]
+In case you want to use openstack as a VIM, follow [[this link|using openstack as a VIM]]
 
 ##Floodlight OpenFlow controller configuration##
 
