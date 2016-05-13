@@ -1,17 +1,17 @@
-This article includes thee steps to install Floodlight 0.90 Openflow controller.
+This article includes the steps to install Floodlight 0.90 Openflow controller.
 #Installation#
 Follow these steps to install a Floodlight Openflow Controller:
 
-1. Download from its official page into the parent directory where openmano is installed
+1. Download from its official page into the parent directory where openmano was installed:
 
         $ cd ./openmano/..
         $ wget https://github.com/floodlight/floodlight/archive/v0.90.tar.gz
 
-2. Install the required Java JDK and Ant packages at the VM
+2. Install the required Java JDK and Ant packages at the VM:
 
         $ sudo apt-get install build-essential default-jdk ant python-dev # or sudo yum install
 
-3. Untar and compile floodlight
+3. Untar and compile floodlight:
 
         $ tar xvzf v0.90.tar.gz
         $ cd floodlight-0.90
