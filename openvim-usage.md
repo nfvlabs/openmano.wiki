@@ -72,7 +72,8 @@ Host can be managed using the OPENVIM_ADMIN_PORT API. Adding a compute node can 
 
 Previously to add a host, you must indicate where the dataplane NIC interfaces of this hosts (to be used by virtual machines as SRIOV or passthrough) are connected to the openflow switch. For that, fill the **database_utils/of_ports_pci_correspondence.sql** file with the compute pci interfaces and switch port before addig the host; and load into the database with
 
-    $ mysql -u vim -p<vimpw> vim_db < database_utils/of_ports_pci_correspondence.sql
+    $ mysql -u vim -p vim_db < database_utils/of_ports_pci_correspondence.sql
+
 To add a compute node use:
 
     $ ./openvim host-add [file-description]
