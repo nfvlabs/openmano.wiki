@@ -1,3 +1,11 @@
+_**This page is obsolete.**_
+
+_**The project OpenMANO has been moved to the open source community project Open Source MANO (OSM), hosted by ETSI.**_
+
+_**Go to the following URL [osm.etsi.org](osm.etsi.org) for more details.**_
+
+***
+
 #Table of Contents#
 * [Introduction](#introduction)
 * [Requirements](#requirements)
