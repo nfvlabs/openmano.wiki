@@ -1,3 +1,11 @@
+_**This page is obsolete.**_
+
+_**The project OpenMANO has been contributed to the open source community project Open Source MANO (OSM), hosted by ETSI.**_
+
+_**Go to the URL [osm.etsi.org](osm.etsi.org) to know more about OSM.**_
+
+***
+
 #Table of Contents#
 * [Can I use compute nodes with Core i3, i5 or i7 processors or AMD processors?](#compute_nodes)
 * [No room at data center for allocating the server](#no_room)
